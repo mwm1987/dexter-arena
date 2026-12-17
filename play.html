@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Dexter Arena — Panel de Jugador</title>
+  <link rel="stylesheet" href="/css/arena-play.css">
+  <!-- jsQR para lectura rápida de QRs en cabeza (El pollito y Bomba de tiempo) -->
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+</head>
+<body>
+  <div id="player-app" class="player-app">
+    <header id="player-header" class="player-header hidden">
+      <div id="my-badge" class="my-badge">SIN EQUIPO</div>
+      <div id="my-name-hdr" class="my-name-hdr"></div>
+      <div id="mini-score" class="mini-score">🔴 0 · 0 🟢</div>
+    </header>
+
+    <main id="play-stage" class="play-stage">
+      <!-- Renderizado dinámico por play-client.js -->
+    </main>
+  </div>
+
+  <script src="/js/arena/sensors/face-sensor.js"></script>
+  <script src="/js/arena/sensors/qr-balloon-ar.js"></script>
+  <script src="/js/arena/sensors/audio-sensor.js"></script>
+  <script src="/js/arena/sensors/motion-sensor.js"></script>
+  <script src="/js/arena/play-client.js"></script>
+</body>
+</html>

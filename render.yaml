@@ -1,0 +1,17 @@
+﻿services:
+  - type: web
+    name: dexter-arena
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node arena-cloud.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false

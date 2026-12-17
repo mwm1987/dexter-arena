@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dexter Arena — Pantalla TV / Juez IA</title>
+  <link rel="stylesheet" href="/css/arena-tv.css">
+</head>
+<body>
+  <div class="arena-shell">
+    <!-- TOP BAR: MARCADOR + CONTROLES DEL JUEZ -->
+    <header class="tv-header">
+      <div class="team-pill red">
+        <span class="team-name">EQUIPO ROJO</span>
+        <span id="score-red" class="team-score">0</span>
+      </div>
+
+      <div class="judge-brand">
+        <img src="/img/dexter.jpg" alt="Dexter" class="dexter-avatar">
+        <div>
+          <div class="brand-title">DEXTER ARENA</div>
+          <div id="round-badge" class="brand-sub">SALA DE ESPERA</div>
+        </div>
+      </div>
+
+      <div class="team-pill green">
+        <span id="score-green" class="team-score">0</span>
+        <span class="team-name">EQUIPO VERDE</span>
+      </div>
+    </header>
+
+    <!-- BARRA DE VOZ DEL JUEZ IA -->
+    <section class="judge-banner">
+      <span class="judge-tag">🎙️ JUEZ DEXTER</span>
+      <p id="judge-text">¡Bienvenidos a Dexter Arena! Escaneen el código QR para unirse.</p>
+      <div class="header-actions">
+        <button id="btn-voice-toggle" class="icon-btn" title="Activar/Silenciar voz de Dexter">🔊 Voz ON</button>
+        <a href="/arena/qrs" target="_blank" class="icon-btn">🖨️ QRs Cabeza</a>
+        <button id="btn-reset" class="icon-btn danger">↺ Reiniciar</button>
+      </div>
+    </section>
+
+    <!-- ESCENARIO PRINCIPAL DINÁMICO -->
+    <main id="tv-stage" class="tv-stage">
+      <div class="loading-box">Conectando con Dexter Arena...</div>
+    </main>
+  </div>
+
+  <script src="/js/arena/tv-client.js"></script>
+</body>
+</html>

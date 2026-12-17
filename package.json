@@ -1,0 +1,19 @@
+﻿{
+  "name": "dexter-arena",
+  "version": "1.0.0",
+  "description": "Dexter Arena - Juego multijugador en vivo con Juez IA (16 minijuegos 1v1 y grupales con sensores y AR)",
+  "main": "arena-cloud.js",
+  "scripts": {
+    "start": "node arena-cloud.js",
+    "test": "node --test tests/arena/*.test.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@google/genai": "^3.11.1",
+    "express": "^4.19.2",
+    "qrcode": "^1.5.4",
+    "ws": "^8.18.0"
+  }
+}

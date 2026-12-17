@@ -1,0 +1,264 @@
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+:root {
+  --bg: #070b14;
+  --card: #111827;
+  --border: #1e293b;
+  --red: #ef4444;
+  --green: #10b981;
+  --cyan: #38bdf8;
+  --amber: #f59e0b;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100dvh;
+  touch-action: manipulation;
+}
+
+.hidden { display: none !important; }
+
+.player-app {
+  max-width: 520px;
+  margin: 0 auto;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.player-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  background: #0f172a;
+  border-bottom: 1px solid var(--border);
+  gap: 8px;
+}
+.my-badge {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-weight: 900;
+  font-size: 0.82rem;
+  background: #334155;
+}
+.my-badge.ROJO { background: var(--red); color: #fff; }
+.my-badge.VERDE { background: var(--green); color: #022c22; }
+.my-name-hdr { font-weight: 800; font-size: 0.95rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mini-score { font-weight: 800; font-size: 0.88rem; color: #cbd5e1; white-space: nowrap; }
+
+.play-stage {
+  flex: 1;
+  padding: 18px 16px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 22px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-align: center;
+}
+
+.logo-title { font-size: 1.8rem; font-weight: 900; color: var(--cyan); }
+.subtitle { color: var(--muted); font-size: 0.95rem; }
+
+.field-label { text-align: left; font-weight: 700; font-size: 0.9rem; color: #cbd5e1; }
+.text-input {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 2px solid #334155;
+  background: #020617;
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+.text-input:focus { outline: none; border-color: var(--cyan); }
+
+.btn {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 14px;
+  font-size: 1.15rem;
+  font-weight: 900;
+  cursor: pointer;
+}
+.btn-primary { background: linear-gradient(135deg, #38bdf8, #818cf8); color: #020617; }
+.btn-red { background: var(--red); color: #fff; }
+.btn-green { background: var(--green); color: #022c22; }
+.btn-amber { background: var(--amber); color: #451a03; }
+.btn-outline { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; }
+.btn:disabled { opacity: 0.45; }
+
+.big-qr-banner {
+  padding: 20px;
+  border-radius: 18px;
+  font-size: 2.2rem;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+.big-qr-banner.ROJO { background: var(--red); color: #fff; }
+.big-qr-banner.VERDE { background: var(--green); color: #022c22; }
+
+/* BUZZER & OPTIONS */
+.buzzer-btn {
+  width: 240px;
+  height: 240px;
+  margin: 12px auto;
+  border-radius: 50%;
+  border: 10px solid rgba(255,255,255,0.22);
+  background: radial-gradient(circle at 35% 30%, #f87171, #dc2626);
+  color: #fff;
+  font-size: 1.8rem;
+  font-weight: 900;
+  box-shadow: 0 12px 40px rgba(220,38,38,0.55);
+  cursor: pointer;
+}
+.buzzer-btn:active { transform: scale(0.95); }
+
+.options-stack { display: flex; flex-direction: column; gap: 10px; }
+.opt-btn {
+  width: 100%;
+  padding: 16px;
+  border-radius: 14px;
+  border: 2px solid #334155;
+  background: #0f172a;
+  color: #fff;
+  font-size: 1.05rem;
+  font-weight: 800;
+  text-align: left;
+  cursor: pointer;
+}
+.opt-btn:active { background: #1e293b; border-color: var(--cyan); }
+
+/* RED LIGHT FULL SCREEN */
+.light-touch {
+  flex: 1;
+  min-height: 68dvh;
+  border-radius: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.2rem;
+  font-weight: 900;
+  user-select: none;
+  cursor: pointer;
+}
+.light-touch.RED { background: #dc2626; }
+.light-touch.GREEN { background: #16a34a; }
+
+/* TUG OF WAR */
+.tug-tap-btn {
+  flex: 1;
+  min-height: 55dvh;
+  border-radius: 24px;
+  border: 6px solid rgba(255,255,255,0.25);
+  font-size: 2.2rem;
+  font-weight: 900;
+  user-select: none;
+  cursor: pointer;
+}
+.tug-tap-btn.ROJO { background: var(--red); color: #fff; }
+.tug-tap-btn.VERDE { background: var(--green); color: #022c22; }
+.tug-tap-btn:active { transform: scale(0.97); }
+
+/* PUZZLE 3x3 */
+.puzzle-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  width: 100%;
+  max-width: 310px;
+  aspect-ratio: 1;
+  margin: 0 auto;
+}
+.puzzle-tile {
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 1.35rem;
+  border: 3px solid rgba(255,255,255,0.2);
+  cursor: pointer;
+  user-select: none;
+}
+.puzzle-tile.selected { border-color: #fde047; transform: scale(0.95); }
+.puzzle-tile.correct { box-shadow: inset 0 0 0 3px #4ade80; }
+
+/* CAMERA / AR VIEW */
+.camera-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4/3;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #020617;
+  border: 2px solid #334155;
+}
+.camera-wrap video, .camera-wrap canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.vu-track {
+  width: 100%;
+  height: 30px;
+  background: #1e293b;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.vu-fill { height: 100%; background: linear-gradient(90deg, #22c55e, #f59e0b, #ef4444); transition: width 0.08s linear; }
+
+.secret-card {
+  background: #0f172a;
+  border: 2px dashed var(--cyan);
+  border-radius: 16px;
+  padding: 20px;
+  font-size: 1.4rem;
+  font-weight: 900;
+  user-select: none;
+  cursor: pointer;
+}
+
+.feedback-banner {
+  padding: 12px;
+  border-radius: 12px;
+  background: #1e293b;
+  color: #fde047;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.words-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+}
+.word-pill {
+  background: #1e293b;
+  color: #6ee7b7;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
