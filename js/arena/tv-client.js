@@ -5,32 +5,73 @@
   const roundBadgeEl = document.getElementById('round-badge');
   const judgeTextEl = document.getElementById('judge-text');
   const btnVoice = document.getElementById('btn-voice-toggle');
+  const voiceSelect = document.getElementById('voice-select');
   const btnReset = document.getElementById('btn-reset');
 
   let ws = null;
   let state = null;
   let voiceEnabled = true;
+  let selectedVoice = localStorage.getItem('dexter_arena_voice') || 'es-AR-TomasNeural';
+  let currentAudio = null;
   let lastSpoken = '';
   let lastQrUrl = '';
   let cachedQrDataUrl = '';
   let tickInterval = null;
 
+  if (voiceSelect) {
+    voiceSelect.value = selectedVoice;
+    voiceSelect.addEventListener('change', () => {
+      selectedVoice = voiceSelect.value;
+      localStorage.setItem('dexter_arena_voice', selectedVoice);
+      lastSpoken = '';
+      speak('¡Listo! Ahora hablo con esta voz en castellano.');
+    });
+  }
+
+  function speakBrowserSpanishFallback(text) {
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    const voices = window.speechSynthesis.getVoices() || [];
+    const esVoice = voices.find(v => /^es[-_](ar|es|mx|419|us)/i.test(v.lang)) || voices.find(v => /^es/i.test(v.lang));
+    if (esVoice) {
+      utter.voice = esVoice;
+      utter.lang = esVoice.lang;
+    } else {
+      utter.lang = 'es-ES';
+    }
+    utter.rate = 1.03;
+    window.speechSynthesis.speak(utter);
+  }
+
   function speak(text) {
     if (!voiceEnabled || !text || text === lastSpoken) return;
     lastSpoken = text;
-    if ('speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = 'es-ES';
-      utter.rate = 1.05;
-      window.speechSynthesis.speak(utter);
+    if (currentAudio) {
+      try { currentAudio.pause(); } catch (_) {}
+      currentAudio = null;
     }
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+
+    const url = `/api/arena/tts?voice=${encodeURIComponent(selectedVoice)}&text=${encodeURIComponent(text)}`;
+    const audio = new Audio(url);
+    currentAudio = audio;
+    audio.play().catch(() => {
+      // Si el navegador bloquea autoplay o falla red, usar voz española local
+      speakBrowserSpanishFallback(text);
+    });
   }
 
   btnVoice.addEventListener('click', () => {
     voiceEnabled = !voiceEnabled;
     btnVoice.textContent = voiceEnabled ? '🔊 Voz ON' : '🔇 Voz OFF';
-    if (!voiceEnabled && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+    if (!voiceEnabled) {
+      if (currentAudio) { try { currentAudio.pause(); } catch (_) {} }
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    } else if (state?.announcement) {
+      lastSpoken = '';
+      speak(state.announcement);
+    }
   });
 
   btnReset.addEventListener('click', () => {
