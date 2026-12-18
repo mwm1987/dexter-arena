@@ -28,18 +28,18 @@
     });
   }
 
+  let pendingAutoplayText = '';
+
   function speakBrowserSpanishFallback(text) {
     if (!('speechSynthesis' in window)) return;
-    window.speechSynthesis.cancel();
-    const utter = new SpeechSynthesisUtterance(text);
     const voices = window.speechSynthesis.getVoices() || [];
     const esVoice = voices.find(v => /^es[-_](ar|es|mx|419|us)/i.test(v.lang)) || voices.find(v => /^es/i.test(v.lang));
-    if (esVoice) {
-      utter.voice = esVoice;
-      utter.lang = esVoice.lang;
-    } else {
-      utter.lang = 'es-ES';
-    }
+    // Solo usar speechSynthesis si el sistema realmente tiene una voz en español (nunca voz inglesa robótica)
+    if (!esVoice) return;
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.voice = esVoice;
+    utter.lang = esVoice.lang;
     utter.rate = 1.03;
     window.speechSynthesis.speak(utter);
   }
@@ -56,11 +56,25 @@
     const url = `/api/arena/tts?voice=${encodeURIComponent(selectedVoice)}&text=${encodeURIComponent(text)}`;
     const audio = new Audio(url);
     currentAudio = audio;
-    audio.play().catch(() => {
-      // Si el navegador bloquea autoplay o falla red, usar voz española local
-      speakBrowserSpanishFallback(text);
+    audio.play().catch((err) => {
+      if (err && err.name === 'NotAllowedError') {
+        // Navegador bloqueó autoplay hasta el primer toque: reproducir al primer clic sin caer a voz robótica
+        pendingAutoplayText = text;
+      } else {
+        speakBrowserSpanishFallback(text);
+      }
     });
   }
+
+  // Al primer clic en la TV, desbloquear el audio castellano pendiente si hubo bloqueo de autoplay
+  document.addEventListener('pointerdown', () => {
+    if (pendingAutoplayText && voiceEnabled) {
+      const t = pendingAutoplayText;
+      pendingAutoplayText = '';
+      lastSpoken = '';
+      speak(t);
+    }
+  }, { passive: true });
 
   btnVoice.addEventListener('click', () => {
     voiceEnabled = !voiceEnabled;
